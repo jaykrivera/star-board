@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⭐ Star Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0b1120; font-family: 'Nunito', sans-serif; color: #f1f5f9; min-height: 100vh; overflow-x: hidden; }
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 8% 15%, rgba(255,255,255,0.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 65%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 45% 8%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 68% 78%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 35%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 18% 88%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 42%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 55%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 12% 42%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 52% 88%, rgba(255,255,255,0.25) 0%, transparent 100%);
+}
+
+#root { position: relative; z-index: 1; }
+
+@keyframes shimmer { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.25)} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes popIn { from{opacity:0;transform:scale(0.85)} to{opacity:1;transform:scale(1)} }
+@keyframes confettiFly {
+  0%{transform:translate(0,0) rotate(0deg);opacity:1}
+  100%{transform:translate(var(--tx),var(--ty)) rotate(var(--rot));opacity:0}
+}
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.shimmer-text {
+  background: linear-gradient(135deg, #fbbf24 0%, #f472b6 50%, #a78bfa 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* Cards */
+.card {
+  background: #1e293b;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeIn 0.4s ease both;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content:''; position:absolute; inset:0; border-radius:22px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+  pointer-events:none;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+.card.rank-1 { border-color: rgba(251,191,36,0.55); background: linear-gradient(160deg,#1e293b 55%,#2d1f05); }
+.card.rank-2 { border-color: rgba(148,163,184,0.4); background: linear-gradient(160deg,#1e293b 55%,#1a1f24); }
+.card.rank-3 { border-color: rgba(205,127,50,0.4); background: linear-gradient(160deg,#1e293b 55%,#221808); }
+
+/* Buttons */
+.btn {
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  border: none; border-radius: 50px; cursor: pointer;
+  transition: all 0.18s; letter-spacing: 0.04em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:active { transform: scale(0.96); }
+.btn-gold { background: linear-gradient(135deg,#fbbf24,#f59e0b); color: #1a1000; padding: 10px 22px; font-size: 0.82rem; }
+.btn-gold:hover { filter: brightness(1.12); transform: scale(1.04); }
+.btn-ghost { background: rgba(255,255,255,0.07); color: #94a3b8; border: 1px solid rgba(255,255,255,0.1); padding: 10px 20px; font-size: 0.82rem; }
+.btn-ghost:hover { background: rgba(255,255,255,0.13); color: #f1f5f9; }
+.btn-danger { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.2); padding: 8px 16px; font-size: 0.78rem; }
+.btn-danger:hover { background: rgba(239,68,68,0.25); }
+.btn-teal { background: rgba(34,211,238,0.12); color: #22d3ee; border: 1px solid rgba(34,211,238,0.3); padding: 9px 18px; font-size: 0.8rem; }
+.btn-teal:hover { background: rgba(34,211,238,0.22); }
+.btn-sm { padding: 6px 14px; font-size: 0.74rem; }
+.btn-icon { width:32px;height:32px;border-radius:50%;padding:0;justify-content:center;font-size:1rem;background:rgba(255,255,255,0.07);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);}
+.btn-icon:hover{background:rgba(255,255,255,0.15);color:#f1f5f9;}
+
+/* Modal */
+.overlay { position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px; }
+.modal { background:#1a2540;border:1px solid rgba(255,255,255,0.1);border-radius:26px;padding:32px;width:min(520px,95vw);max-height:88vh;overflow-y:auto;animation:popIn 0.25s ease; }
+.modal h2 { font-family:'Fredoka One',cursive;font-size:1.7rem;color:#fbbf24;margin-bottom:6px; }
+.modal p { color:#94a3b8;font-size:0.87rem;margin-bottom:18px; }
+
+/* Inputs */
+input[type=text], input[type=password] {
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.13);border-radius:10px;
+  color:#f1f5f9;font-family:'Nunito',sans-serif;font-size:0.92rem;padding:9px 13px;width:100%;outline:none;transition:border 0.2s;
+}
+input:focus { border-color:#22d3ee; }
+
+/* Row in manage modal */
+.student-row { display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border-radius:13px;padding:8px 12px;margin-bottom:8px; }
+.student-row input { flex:1;width:auto; }
+
+/* Star stepper */
+.stepper { display:flex;align-items:center;gap:8px; }
+.stepper-btn { width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;font-size:1rem;font-weight:900;display:flex;align-items:center;justify-content:center;transition:all 0.15s;line-height:1; }
+.stepper-minus { background:rgba(248,113,113,0.14);color:#f87171; }
+.stepper-minus:hover { background:rgba(248,113,113,0.3); }
+.stepper-plus { background:rgba(251,191,36,0.14);color:#fbbf24; }
+.stepper-plus:hover { background:rgba(251,191,36,0.3); }
+.stepper-val { font-family:'Fredoka One',cursive;font-size:1.25rem;width:38px;text-align:center; }
+
+/* Progress bar */
+.prog-track { width:100%;height:6px;background:rgba(255,255,255,0.07);border-radius:10px;overflow:hidden;margin-top:10px; }
+.prog-fill { height:100%;border-radius:10px;transition:width 0.9s cubic-bezier(0.34,1.2,0.64,1); }
+
+/* Emoji grid */
+.emoji-grid { display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0; }
+.emoji-opt { font-size:1.6rem;padding:8px;border-radius:12px;cursor:pointer;text-align:center;border:2px solid transparent;transition:all 0.15s;background:rgba(255,255,255,0.04); }
+.emoji-opt:hover { background:rgba(255,255,255,0.12);transform:scale(1.15); }
+.emoji-opt.selected { border-color:#fbbf24;background:rgba(251,191,36,0.15); }
+
+/* Link box */
+.link-box { background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:10px 14px;font-family:monospace;font-size:0.78rem;color:#94a3b8;word-break:break-all;margin-top:6px; }
+
+/* Loader */
+.loader { width:20px;height:20px;border:3px solid rgba(255,255,255,0.1);border-top-color:#fbbf24;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block; }
+
+/* Confetti */
+.confetti-piece { position:fixed;width:10px;height:10px;pointer-events:none;z-index:999;animation:confettiFly 1.3s ease-out forwards; }
+
+/* Notification */
+.notif { position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid rgba(251,191,36,0.4);color:#fbbf24;padding:10px 22px;border-radius:50px;font-weight:800;font-size:0.85rem;z-index:999;animation:popIn 0.25s ease;white-space:nowrap; }
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback, useRef } = React;
+
+// ── Constants ──────────────────────────────────────────────────────────────
+const TEACHER_PASSWORD = "teacher123"; // Change this!
+const STORAGE_KEY = "starboard_v3";
+const CLASS_KEY = "starboard_class";
+
+const COLORS = [
+  ['#f97316','#ea580c'],['#06b6d4','#0891b2'],['#a78bfa','#7c3aed'],
+  ['#f472b6','#db2777'],['#4ade80','#16a34a'],['#fbbf24','#f59e0b'],
+  ['#38bdf8','#0284c7'],['#c084fc','#9333ea'],['#f9a8d4','#ec4899'],
+  ['#86efac','#22c55e'],['#fb923c','#c2410c'],['#34d399','#059669'],
+  ['#818cf8','#4f46e5'],['#fb7185','#e11d48'],['#a3e635','#65a30d'],
+  ['#e879f9','#a21caf'],['#67e8f9','#0e7490'],['#fda4af','#e11d48'],
+];
+
+const ANIMAL_EMOJIS = [
+  '🦊','🐧','🦁','🐬','🦋','🐸','🦄','🐙','🦜','🐺',
+  '🐯','🐨','🦝','🦔','🐻','🦩','🦚','🐲','🐼','🐮',
+  '🦒','🐘','🦓','🦀','🐠','🦈','🦭','🐳','🦦','🐿️',
+  '🦌','🐓','🦃','🦢','🦤','🐺','🦙','🐪','🦘','🦡',
+];
+
+function colorFor(i) { return COLORS[i % COLORS.length]; }
+function emojiFor(s, i) { return s.emoji || ANIMAL_EMOJIS[i % ANIMAL_EMOJIS.length]; }
+
+// ── Storage helpers ────────────────────────────────────────────────────────
+async function loadStudents() {
+  try {
+    const r = await window.storage.get(STORAGE_KEY, true);
+    return r ? JSON.parse(r.value) : null;
+  } catch { return null; }
+}
+async function saveStudents(students) {
+  try { await window.storage.set(STORAGE_KEY, JSON.stringify(students), true); } catch(e) { console.error(e); }
+}
+async function loadClassName() {
+  try {
+    const r = await window.storage.get(CLASS_KEY, true);
+    return r ? r.value : '';
+  } catch { return ''; }
+}
+async function saveClassName(name) {
+  try { await window.storage.set(CLASS_KEY, name, true); } catch(e) {}
+}
+
+// ── Confetti ───────────────────────────────────────────────────────────────
+function spawnConfetti() {
+  const colors = ['#fbbf24','#f472b6','#a78bfa','#4ade80','#38bdf8','#f97316'];
+  for (let i = 0; i < 32; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const tx = (Math.random()-0.5)*340, ty = -(Math.random()*280+60);
+    p.style.cssText = `left:${40+Math.random()*20}%;top:40%;background:${colors[i%colors.length]};--tx:${tx}px;--ty:${ty}px;--rot:${Math.random()*720}deg;animation-delay:${Math.random()*0.12}s;border-radius:${Math.random()>0.5?'50%':'2px'};`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 1500);
+  }
+}
+
+// ── Notification ───────────────────────────────────────────────────────────
+function Notif({ msg, onDone }) {
+  useEffect(() => { const t = setTimeout(onDone, 2200); return () => clearTimeout(t); }, []);
+  return <div className="notif">{msg}</div>;
+}
+
+// ── Parse URL to get student token ─────────────────────────────────────────
+function getStudentToken() {
+  return new URLSearchParams(window.location.search).get('student');
+}
+
+// ── Default students ───────────────────────────────────────────────────────
+function defaultStudents() {
+  return Array.from({length:6},(_,i)=>({id:`s${Date.now()+i}`,name:`Student ${i+1}`,stars:0,emoji:'',token:Math.random().toString(36).slice(2,10)}));
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// STUDENT EMOJI PICKER VIEW
+// ────────────────────────────────────────────────────────────────────────────
+function StudentEmojiView({ token }) {
+  const [student, setStudent] = useState(null);
+  const [students, setStudents] = useState(null);
+  const [selected, setSelected] = useState('');
+  const [saved, setSaved] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [notif, setNotif] = useState('');
+
+  useEffect(() => {
+    loadStudents().then(data => {
+      const arr = data || defaultStudents();
+      setStudents(arr);
+      const found = arr.find(s => s.token === token);
+      setStudent(found || null);
+      if (found) setSelected(found.emoji || '');
+      setLoading(false);
+    });
+  }, [token]);
+
+  async function saveEmoji() {
+    if (!selected || !student) return;
+    const updated = students.map(s => s.token === token ? {...s, emoji: selected} : s);
+    await saveStudents(updated);
+    setSaved(true);
+    setNotif('Emoji saved! 🎉');
+    spawnConfetti();
+  }
+
+  if (loading) return (
+    <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh',flexDirection:'column',gap:16}}>
+      <div className="loader" style={{width:40,height:40,borderWidth:4}}/>
+      <p style={{color:'#94a3b8'}}>Loading your card…</p>
+    </div>
+  );
+
+  if (!student) return (
+    <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh',flexDirection:'column',gap:12,padding:24}}>
+      <div style={{fontSize:'3rem'}}>🔍</div>
+      <h2 style={{fontFamily:"'Fredoka One',cursive",fontSize:'1.6rem',color:'#f87171'}}>Link not found</h2>
+      <p style={{color:'#94a3b8',textAlign:'center'}}>This student link doesn't exist or has expired. Ask your teacher for a new one.</p>
+    </div>
+  );
+
+  const [c1,c2] = colorFor(students.indexOf(student));
+
+  return (
+    <div style={{maxWidth:480,margin:'0 auto',padding:'40px 20px',animation:'fadeIn 0.4s ease'}}>
+      <div style={{textAlign:'center',marginBottom:32}}>
+        <div style={{fontSize:'3.5rem',marginBottom:8,animation:'pulse 2s ease infinite'}}>{selected || '⭐'}</div>
+        <h1 style={{fontFamily:"'Fredoka One',cursive",fontSize:'2rem'}} className="shimmer-text">Pick Your Animal!</h1>
+        <p style={{color:'#94a3b8',marginTop:6}}>Hi <strong style={{color:'#f1f5f9'}}>{student.name}</strong>! Choose the animal that represents you on the Star Board.</p>
+      </div>
+
+      <div className="card" style={{padding:24,marginBottom:20}}>
+        <p style={{color:'#94a3b8',fontSize:'0.85rem',marginBottom:12,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.07em'}}>Your current pick</p>
+        <div style={{display:'flex',alignItems:'center',gap:16}}>
+          <div style={{width:64,height:64,borderRadius:'50%',background:`linear-gradient(135deg,${c1},${c2})`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.8rem',flexShrink:0}}>
+            {selected || '?'}
+          </div>
+          <div>
+            <div style={{fontFamily:"'Fredoka One',cursive",fontSize:'1.3rem'}}>{student.name}</div>
+            <div style={{color:'#94a3b8',fontSize:'0.85rem'}}>{student.stars} ⭐ star{student.stars!==1?'s':''}</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="card" style={{padding:24,marginBottom:20}}>
+        <p style={{color:'#94a3b8',fontSize:'0.85rem',marginBottom:12,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.07em'}}>Choose your animal</p>
+        <div className="emoji-grid">
+          {ANIMAL_EMOJIS.map(em => (
+            <div key={em} className={`emoji-opt${selected===em?' selected':''}`} onClick={()=>{setSelected(em);setSaved(false);}}>
+              {em}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {saved
+        ? <div style={{textAlign:'center',padding:'14px',background:'rgba(74,222,128,0.1)',border:'1px solid rgba(74,222,128,0.3)',borderRadius:14,color:'#4ade80',fontWeight:800}}>✅ Saved! Your animal is on the board.</div>
+        : <button className="btn btn-gold" style={{width:'100%',padding:14,fontSize:'1rem',justifyContent:'center'}} onClick={saveEmoji} disabled={!selected}>
+            {selected ? `Save ${selected} as my animal!` : 'Pick an animal above'}
+          </button>
+      }
+      {notif && <Notif msg={notif} onDone={()=>setNotif('')}/>}
+    </div>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// TEACHER LOGIN
+// ────────────────────────────────────────────────────────────────────────────
+function TeacherLogin({ onLogin }) {
+  const [pw, setPw] = useState('');
+  const [err, setErr] = useState(false);
+
+  function attempt() {
+    if (pw === TEACHER_PASSWORD) { onLogin(); setErr(false); }
+    else { setErr(true); setTimeout(()=>setErr(false),2000); }
+  }
+
+  return (
+    <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh',padding:24}}>
+      <div className="card" style={{padding:36,width:'min(400px,95vw)',textAlign:'center',animation:'popIn 0.3s ease'}}>
+        <div style={{fontSize:'3rem',marginBottom:12}}>🔐</div>
+        <h2 style={{fontFamily:"'Fredoka One',cursive",fontSize:'1.8rem',marginBottom:6}} className="shimmer-text">Teacher Login</h2>
+        <p style={{color:'#94a3b8',marginBottom:20,fontSize:'0.87rem'}}>Enter your password to manage the Star Board.</p>
+        <input type="password" placeholder="Password" value={pw}
+          onChange={e=>setPw(e.target.value)}
+          onKeyDown={e=>e.key==='Enter'&&attempt()}
+          style={{marginBottom:12,textAlign:'center',fontSize:'1.1rem',letterSpacing:'0.2em', borderColor: err?'#f87171':undefined}}
+        />
+        {err && <p style={{color:'#f87171',fontSize:'0.82rem',marginBottom:10}}>Incorrect password. Try again.</p>}
+        <button className="btn btn-gold" style={{width:'100%',justifyContent:'center',padding:12}} onClick={attempt}>Enter ✨</button>
+        <p style={{color:'rgba(255,255,255,0.2)',fontSize:'0.72rem',marginTop:16}}>Default password: teacher123</p>
+      </div>
+    </div>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// TEACHER DASHBOARD MODAL
+// ────────────────────────────────────────────────────────────────────────────
+function TeacherDashboard({ students, setStudents, className, setClassName, onClose, saveAll }) {
+  const [tab, setTab] = useState('stars'); // 'stars' | 'manage' | 'links'
+  const [pendingStudents, setPendingStudents] = useState(students.map(s=>({...s})));
+  const [notif, setNotif] = useState('');
+  const [copiedId, setCopiedId] = useState('');
+
+  function notify(msg) { setNotif(msg); }
+
+  // Stars tab
+  function changeStars(id, delta) {
+    const updated = students.map(s => s.id===id ? {...s, stars:Math.max(0,s.stars+delta)} : s);
+    setStudents(updated);
+    saveAll(updated);
+    const s = updated.find(x=>x.id===id);
+    if (delta>0 && s.stars>0 && s.stars%10===0) spawnConfetti();
+  }
+
+  // Manage tab helpers
+  function addStudent() {
+    const saved = pendingStudents.map((s,i)=>({...s,name:document.getElementById(`pnm${i}`)?.value.trim()||s.name}));
+    const newS = {id:`s${Date.now()}`,name:`Student ${saved.length+1}`,stars:0,emoji:'',token:Math.random().toString(36).slice(2,10)};
+    const next = [...saved, newS];
+    setPendingStudents(next);
+    setTimeout(()=>{const el=document.getElementById(`pnm${next.length-1}`);if(el){el.focus();el.select();}},50);
+  }
+  function removeStudent(i) {
+    if (pendingStudents.length<=1){alert('Need at least one student!');return;}
+    const saved = pendingStudents.map((s,j)=>({...s,name:document.getElementById(`pnm${j}`)?.value.trim()||s.name}));
+    saved.splice(i,1);
+    setPendingStudents(saved);
+  }
+  function saveManage() {
+    const updated = pendingStudents.map((s,i)=>({...s,name:document.getElementById(`pnm${i}`)?.value.trim()||s.name}));
+    // Merge stars/emoji from current students by id
+    const merged = updated.map(p=>{
+      const existing = students.find(s=>s.id===p.id);
+      return existing ? {...p,stars:existing.stars,emoji:existing.emoji} : p;
+    });
+    setStudents(merged);
+    saveAll(merged);
+    notify('Students saved! ✅');
+    setTab('stars');
+  }
+
+  // Links tab
+  function getLink(token) {
+    const base = window.location.href.split('?')[0];
+    return `${base}?student=${token}`;
+  }
+  async function copyLink(token, id) {
+    try { await navigator.clipboard.writeText(getLink(token)); setCopiedId(id); setTimeout(()=>setCopiedId(''),2000); }
+    catch { notify('Copy failed — select the link manually'); }
+  }
+
+  const tabs = [
+    {id:'stars', label:'⭐ Stars'},
+    {id:'manage', label:'👥 Students'},
+    {id:'links', label:'🔗 Links'},
+  ];
+
+  return (
+    <div className="overlay" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="modal" style={{width:'min(580px,96vw)'}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:20}}>
+          <div>
+            <h2 style={{marginBottom:4}}>🎓 Teacher Dashboard</h2>
+            <p style={{margin:0}}>Manage your Star Board privately.</p>
+          </div>
+          <button className="btn btn-icon" onClick={onClose} style={{flexShrink:0}}>✕</button>
+        </div>
+
+        {/* Class name */}
+        <div style={{display:'flex',gap:8,marginBottom:20,alignItems:'center'}}>
+          <input type="text" placeholder="Class name (e.g. Ms. Smith's Class)" defaultValue={className}
+            id="classNameInput" style={{fontSize:'0.9rem'}}/>
+          <button className="btn btn-teal btn-sm" style={{flexShrink:0}} onClick={()=>{
+            const v=document.getElementById('classNameInput').value.trim();
+            setClassName(v); saveClassName(v); notify('Class name saved!');
+          }}>Save</button>
+        </div>
+
+        {/* Tabs */}
+        <div style={{display:'flex',gap:6,marginBottom:20}}>
+          {tabs.map(t=>(
+            <button key={t.id} onClick={()=>{if(t.id==='manage')setPendingStudents(students.map(s=>({...s})));setTab(t.id);}}
+              style={{flex:1,padding:'8px 4px',borderRadius:12,border:'none',cursor:'pointer',fontFamily:"'Nunito',sans-serif",fontWeight:800,fontSize:'0.8rem',transition:'all 0.18s',
+                background: tab===t.id ? 'rgba(251,191,36,0.15)' : 'rgba(255,255,255,0.05)',
+                color: tab===t.id ? '#fbbf24' : '#94a3b8',
+                borderBottom: tab===t.id ? '2px solid #fbbf24' : '2px solid transparent'
+              }}>{t.label}</button>
+          ))}
+        </div>
+
+        {/* STARS TAB */}
+        {tab==='stars' && (
+          <div>
+            {students.map((s,i)=>{
+              const [c1]=colorFor(i);
+              return (
+                <div key={s.id} className="student-row">
+                  <span style={{fontSize:'1.2rem',flexShrink:0}}>{emojiFor(s,i)}</span>
+                  <span style={{flex:1,fontWeight:700,fontSize:'0.92rem'}}>{s.name}</span>
+                  <div className="stepper">
+                    <button className="stepper-btn stepper-minus" onClick={()=>changeStars(s.id,-1)}>−</button>
+                    <span className="stepper-val" style={{color:c1}}>{s.stars}</span>
+                    <button className="stepper-btn stepper-plus" onClick={()=>changeStars(s.id,1)}>+</button>
+                  </div>
+                </div>
+              );
+            })}
+            <div style={{marginTop:16,display:'flex',gap:8,justifyContent:'flex-end'}}>
+              <button className="btn btn-danger btn-sm" onClick={()=>{
+                if(confirm('Reset ALL stars to zero?')){
+                  const r=students.map(s=>({...s,stars:0}));setStudents(r);saveAll(r);notify('All stars reset.');
+                }
+              }}>🔄 Reset All</button>
+            </div>
+          </div>
+        )}
+
+        {/* MANAGE TAB */}
+        {tab==='manage' && (
+          <div>
+            {pendingStudents.map((s,i)=>(
+              <div key={s.id||i} className="student-row">
+                <span style={{fontSize:'1.2rem',flexShrink:0}}>{emojiFor(s,i)}</span>
+                <input type="text" id={`pnm${i}`} defaultValue={s.name} placeholder="Student name" style={{flex:1,width:'auto'}}/>
+                <button onClick={()=>removeStudent(i)} style={{width:28,height:28,borderRadius:'50%',border:'none',background:'rgba(248,113,113,0.14)',color:'#f87171',cursor:'pointer',fontSize:'0.9rem',flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button>
+              </div>
+            ))}
+            <button onClick={addStudent} style={{width:'100%',marginTop:8,padding:'10px',borderRadius:12,border:'1px dashed rgba(34,211,238,0.35)',background:'rgba(34,211,238,0.07)',color:'#22d3ee',cursor:'pointer',fontFamily:"'Nunito',sans-serif",fontWeight:800,fontSize:'0.87rem',transition:'all 0.18s'}}
+              onMouseEnter={e=>e.target.style.background='rgba(34,211,238,0.15)'}
+              onMouseLeave={e=>e.target.style.background='rgba(34,211,238,0.07)'}>
+              + Add Student
+            </button>
+            <div style={{display:'flex',justifyContent:'flex-end',gap:8,marginTop:16}}>
+              <button className="btn btn-ghost btn-sm" onClick={()=>setTab('stars')}>Cancel</button>
+              <button className="btn btn-gold btn-sm" onClick={saveManage}>Save Students</button>
+            </div>
+          </div>
+        )}
+
+        {/* LINKS TAB */}
+        {tab==='links' && (
+          <div>
+            <p style={{color:'#94a3b8',fontSize:'0.85rem',marginBottom:16}}>
+              Share each student's private link so they can pick their animal emoji. Students can <strong style={{color:'#f1f5f9'}}>only</strong> choose their emoji — they cannot see stars or other students' links.
+            </p>
+            {students.map((s,i)=>(
+              <div key={s.id} style={{marginBottom:14}}>
+                <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4}}>
+                  <span style={{fontSize:'1.1rem'}}>{emojiFor(s,i)}</span>
+                  <span style={{fontWeight:700,fontSize:'0.9rem'}}>{s.name}</span>
+                  <button className="btn btn-teal btn-sm" style={{marginLeft:'auto'}} onClick={()=>copyLink(s.token,s.id)}>
+                    {copiedId===s.id ? '✅ Copied!' : '📋 Copy Link'}
+                  </button>
+                </div>
+                <div className="link-box">{getLink(s.token)}</div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {notif && <Notif msg={notif} onDone={()=>setNotif('')}/>}
+      </div>
+    </div>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// MAIN BOARD VIEW (public)
+// ────────────────────────────────────────────────────────────────────────────
+function Board({ students, className, onTeacherClick }) {
+  const sorted = [...students].map((s,i)=>({...s,origIdx:i})).sort((a,b)=>b.stars-a.stars);
+  const maxStars = Math.max(1,...students.map(s=>s.stars));
+
+  function starsDisplay(count) {
+    if (count===0) return <span style={{color:'rgba(255,255,255,0.18)',fontSize:'0.88rem'}}>no stars yet</span>;
+    const show = Math.min(count,10);
+    return Array.from({length:show},(_,i)=>(
+      <span key={i} style={{fontSize:'1.05rem',display:'inline-block',animation:'popIn 0.3s ease both',animationDelay:`${i*0.04}s`}}>⭐</span>
+    ));
+  }
+
+  return (
+    <div style={{maxWidth:1120,margin:'0 auto',padding:'28px 20px 60px'}}>
+      <header style={{textAlign:'center',marginBottom:36}}>
+        <h1 className="shimmer-text" style={{fontFamily:"'Fredoka One',cursive",fontSize:'clamp(2.2rem,5vw,3.6rem)',lineHeight:1.1}}>⭐ Star Board ⭐</h1>
+        {className && <p style={{color:'#94a3b8',marginTop:8,fontWeight:700,letterSpacing:'0.08em',textTransform:'uppercase',fontSize:'0.95rem'}}>{className}</p>}
+      </header>
+
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(175px,1fr))',gap:16}}>
+        {sorted.map((s,rank)=>{
+          const [c1,c2] = colorFor(s.origIdx);
+          const pct = maxStars>0 ? (s.stars/maxStars)*100 : 0;
+          const rankClass = rank===0&&s.stars>0?'rank-1':rank===1&&s.stars>0?'rank-2':rank===2&&s.stars>0?'rank-3':'';
+          const rankBadge = rank===0&&s.stars>0?'🥇':rank===1&&s.stars>0?'🥈':rank===2&&s.stars>0?'🥉':'';
+          return (
+            <div key={s.id} className={`card ${rankClass}`} style={{padding:'22px 16px 18px',textAlign:'center',animationDelay:`${rank*0.05}s`}}>
+              {rankBadge && <div style={{position:'absolute',top:10,left:12,fontSize:'0.85rem',opacity:0.75}}>{rankBadge}</div>}
+              <div style={{width:58,height:58,borderRadius:'50%',background:`linear-gradient(135deg,${c1},${c2})`,margin:'0 auto 10px',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.6rem'}}>
+                {emojiFor(s,s.origIdx)}
+              </div>
+              <div style={{fontFamily:"'Fredoka One',cursive",fontSize:'1.05rem',marginBottom:10,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{s.name}</div>
+              <div style={{display:'flex',justifyContent:'center',gap:2,marginBottom:8,minHeight:24,flexWrap:'wrap'}}>{starsDisplay(s.stars)}</div>
+              <div style={{fontFamily:"'Fredoka One',cursive",fontSize:'1.9rem',lineHeight:1,color:c1}}>{s.stars}</div>
+              <div style={{fontSize:'0.68rem',textTransform:'uppercase',letterSpacing:'0.1em',color:'#94a3b8',fontWeight:700,marginBottom:2}}>star{s.stars!==1?'s':''}</div>
+              <div className="prog-track"><div className="prog-fill" style={{width:`${pct}%`,background:`linear-gradient(90deg,${c1},${c2})`}}/></div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{textAlign:'center',marginTop:44}}>
+        <button className="btn btn-ghost" style={{fontSize:'0.75rem'}} onClick={onTeacherClick}>🔐 Teacher</button>
+      </div>
+    </div>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// ROOT APP
+// ────────────────────────────────────────────────────────────────────────────
+function App() {
+  const studentToken = getStudentToken();
+
+  const [students, setStudents] = useState(null);
+  const [className, setClassName] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [showTeacherLogin, setShowTeacherLogin] = useState(false);
+  const [isTeacher, setIsTeacher] = useState(false);
+  const [showDash, setShowDash] = useState(false);
+
+  useEffect(() => {
+    Promise.all([loadStudents(), loadClassName()]).then(([data, cn]) => {
+      setStudents(data || defaultStudents());
+      setClassName(cn || '');
+      setLoading(false);
+    });
+  }, []);
+
+  // Poll for live updates every 8s
+  useEffect(() => {
+    if (studentToken) return; // don't poll on student page
+    const id = setInterval(async () => {
+      const data = await loadStudents();
+      if (data) setStudents(data);
+    }, 8000);
+    return () => clearInterval(id);
+  }, [studentToken]);
+
+  async function saveAll(updated) {
+    setStudents(updated);
+    await saveStudents(updated);
+  }
+
+  if (loading) return (
+    <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh',flexDirection:'column',gap:16}}>
+      <div className="loader" style={{width:44,height:44,borderWidth:4}}/>
+      <p style={{color:'#94a3b8',fontFamily:"'Fredoka One',cursive",fontSize:'1.1rem'}}>Loading Star Board…</p>
+    </div>
+  );
+
+  // Student emoji picker
+  if (studentToken) {
+    return <StudentEmojiView token={studentToken}/>;
+  }
+
+  return (
+    <>
+      <Board
+        students={students}
+        className={className}
+        onTeacherClick={() => isTeacher ? setShowDash(true) : setShowTeacherLogin(true)}
+      />
+
+      {showTeacherLogin && !isTeacher && (
+        <div className="overlay" onClick={e=>e.target===e.currentTarget&&setShowTeacherLogin(false)}>
+          <div className="modal" style={{width:'min(380px,95vw)',textAlign:'center'}}>
+            <div style={{fontSize:'2.5rem',marginBottom:10}}>🔐</div>
+            <h2 style={{marginBottom:6}}>Teacher Login</h2>
+            <p>Enter your password to manage the Star Board.</p>
+            <input type="password" id="pwInput" placeholder="Password" style={{marginBottom:12,textAlign:'center',fontSize:'1.05rem',letterSpacing:'0.15em'}}
+              onKeyDown={e=>{
+                if(e.key==='Enter'){
+                  const v=document.getElementById('pwInput').value;
+                  if(v===TEACHER_PASSWORD){setIsTeacher(true);setShowTeacherLogin(false);setShowDash(true);}
+                  else{document.getElementById('pwInput').style.borderColor='#f87171';setTimeout(()=>{if(document.getElementById('pwInput'))document.getElementById('pwInput').style.borderColor='';},1500);}
+                }
+              }}
+            />
+            <button className="btn btn-gold" style={{width:'100%',justifyContent:'center',padding:12}} onClick={()=>{
+              const v=document.getElementById('pwInput').value;
+              if(v===TEACHER_PASSWORD){setIsTeacher(true);setShowTeacherLogin(false);setShowDash(true);}
+              else{document.getElementById('pwInput').style.borderColor='#f87171';setTimeout(()=>{if(document.getElementById('pwInput'))document.getElementById('pwInput').style.borderColor='';},1500);}
+            }}>Enter ✨</button>
+            <p style={{color:'rgba(255,255,255,0.2)',fontSize:'0.72rem',marginTop:16}}>Default: teacher123</p>
+          </div>
+        </div>
+      )}
+
+      {showDash && isTeacher && (
+        <TeacherDashboard
+          students={students}
+          setStudents={setStudents}
+          className={className}
+          setClassName={setClassName}
+          onClose={()=>setShowDash(false)}
+          saveAll={saveAll}
+        />
+      )}
+    </>
+  );
+}
+
+ReactDOM.render(<App/>, document.getElementById('root'));
+</script>
+</body>
+</html>
