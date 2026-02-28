@@ -30,7 +30,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 }
 #app{position:relative;z-index:1}
 
-/* ── Animations ── */
 @keyframes shimmer{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes popIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
@@ -40,10 +39,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 
 .shimmer{background:linear-gradient(135deg,var(--gold) 0%,var(--pink) 50%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s ease-in-out infinite}
-.fade-up{animation:fadeUp .4s ease both}
-.pop-in{animation:popIn .25s ease both}
 
-/* ── Cards ── */
 .card{background:var(--card);border-radius:22px;border:1px solid rgba(255,255,255,.07);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
 .card::before{content:'';position:absolute;inset:0;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.04) 0%,transparent 60%);pointer-events:none}
 .card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
@@ -51,7 +47,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .rank-2{border-color:rgba(148,163,184,.4)!important;background:linear-gradient(160deg,#1e293b 55%,#1a1f24)!important}
 .rank-3{border-color:rgba(205,127,50,.4)!important;background:linear-gradient(160deg,#1e293b 55%,#221808)!important}
 
-/* ── Buttons ── */
 .btn{font-family:'Nunito',sans-serif;font-weight:800;border:none;border-radius:50px;cursor:pointer;transition:all .18s;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .btn:active{transform:scale(.95)}
 .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1000;padding:11px 24px;font-size:.83rem}
@@ -68,29 +63,24 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .btn-icon{width:32px;height:32px;border-radius:50%;padding:0;font-size:1rem;background:rgba(255,255,255,.07);color:var(--muted);border:1px solid rgba(255,255,255,.1)}
 .btn-icon:hover{background:rgba(255,255,255,.15);color:var(--text)}
 
-/* ── Inputs ── */
 input{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.13);border-radius:11px;color:var(--text);font-family:'Nunito',sans-serif;font-size:.92rem;padding:10px 14px;width:100%;outline:none;transition:border .2s}
 input:focus{border-color:var(--teal)}
-input.err{border-color:var(--red);animation:shake .4s ease}
+input.err{border-color:var(--red)!important;animation:shake .4s ease}
 input::placeholder{color:rgba(255,255,255,.25)}
 label{display:block;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:5px}
 
-/* ── Overlay / Modal ── */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal{background:#162035;border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:32px;width:min(540px,96vw);max-height:90vh;overflow-y:auto;animation:popIn .25s ease}
+.modal{background:#162035;border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:32px;width:min(560px,96vw);max-height:90vh;overflow-y:auto;animation:popIn .25s ease}
 .modal h2{font-family:'Fredoka One',cursive;font-size:1.75rem;color:var(--gold);margin-bottom:5px}
 .modal-sub{color:var(--muted);font-size:.87rem;margin-bottom:20px}
 
-/* ── Tabs ── */
 .tabs{display:flex;gap:5px;background:rgba(255,255,255,.04);border-radius:14px;padding:5px;margin-bottom:22px}
-.tab{flex:1;padding:8px 4px;border-radius:10px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;transition:all .18s;background:transparent;color:var(--muted)}
+.tab{flex:1;padding:8px 4px;border-radius:10px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:.76rem;letter-spacing:.03em;text-transform:uppercase;transition:all .18s;background:transparent;color:var(--muted)}
 .tab.active{background:rgba(251,191,36,.15);color:var(--gold)}
 
-/* ── Student rows ── */
 .srow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border-radius:13px;padding:8px 12px;margin-bottom:8px}
 .srow input{flex:1;width:auto}
 
-/* ── Stepper ── */
 .stepper{display:flex;align-items:center;gap:8px}
 .step-btn{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;font-size:1rem;font-weight:900;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .step-minus{background:rgba(248,113,113,.14);color:var(--red)}
@@ -99,55 +89,48 @@ label{display:block;font-size:.78rem;font-weight:800;text-transform:uppercase;le
 .step-plus:hover{background:rgba(251,191,36,.3)}
 .step-val{font-family:'Fredoka One',cursive;font-size:1.25rem;width:38px;text-align:center}
 
-/* ── Progress bar ── */
 .prog{width:100%;height:6px;background:rgba(255,255,255,.07);border-radius:10px;overflow:hidden;margin-top:10px}
 .prog-fill{height:100%;border-radius:10px;transition:width .9s cubic-bezier(.34,1.2,.64,1)}
 
-/* ── Emoji grid ── */
 .emoji-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:12px 0}
 .emoji-opt{font-size:1.5rem;padding:7px;border-radius:11px;cursor:pointer;text-align:center;border:2px solid transparent;transition:all .14s;background:rgba(255,255,255,.04)}
 .emoji-opt:hover{background:rgba(255,255,255,.12);transform:scale(1.18)}
 .emoji-opt.picked{border-color:var(--gold);background:rgba(251,191,36,.15)}
 
-/* ── Link box ── */
 .link-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:9px 13px;font-family:monospace;font-size:.75rem;color:var(--muted);word-break:break-all;margin-top:5px;user-select:all}
-
-/* ── Notification toast ── */
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid rgba(251,191,36,.4);color:var(--gold);padding:10px 24px;border-radius:50px;font-weight:800;font-size:.85rem;z-index:999;animation:popIn .25s ease;white-space:nowrap;pointer-events:none}
-
-/* ── Loader ── */
 .loader{width:40px;height:40px;border:4px solid rgba(255,255,255,.1);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite}
-
-/* ── Section divider ── */
 .divider{border:none;border-top:1px solid rgba(255,255,255,.07);margin:18px 0}
-
-/* ── Stars row ── */
-.stars-row{display:flex;justify-content:center;gap:2px;flex-wrap:wrap;min-height:24px;margin-bottom:6px}
-
-/* ── Recovery code box ── */
 .recovery-box{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);border-radius:12px;padding:14px 16px;text-align:center}
 .recovery-code{font-family:monospace;font-size:1.4rem;letter-spacing:.18em;color:var(--gold);font-weight:900;margin:6px 0}
-
-/* ── Scrollbar ── */
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div style="display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:16px"><div class="loader"></div><p style="color:#94a3b8;font-family:'Fredoka One',cursive;font-size:1.1rem">Loading Star Board…</p></div></div>
 
-<script>
-// ═══════════════════════════════════════════════════════════
-//  CONSTANTS & DATA
-// ═══════════════════════════════════════════════════════════
-const LS = {
-  STUDENTS : 'sb_students',
-  CLASS    : 'sb_class',
-  PW_HASH  : 'sb_pwhash',
-  RECOVERY : 'sb_recovery',
-  AUTH     : 'sb_auth',       // session flag
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBncpQdPVgZVz-im5Rc2EaCkLHkm3AB06Y",
+  authDomain: "star-board-f1ec4.firebaseapp.com",
+  databaseURL: "https://star-board-f1ec4-default-rtdb.firebaseio.com",
+  projectId: "star-board-f1ec4",
+  storageBucket: "star-board-f1ec4.firebasestorage.app",
+  messagingSenderId: "98624004493",
+  appId: "1:98624004493:web:1bdda0d23707e298901dc4"
 };
 
-const COLORS = [
+const fbApp = initializeApp(firebaseConfig);
+const db = getDatabase(fbApp);
+
+async function dbGet(path){ const s=await get(ref(db,path)); return s.exists()?s.val():null; }
+async function dbSet(path,val){ await set(ref(db,path),val); }
+function dbListen(path,cb){ onValue(ref(db,path),snap=>cb(snap.exists()?snap.val():null)); }
+
+const COLORS=[
   ['#f97316','#ea580c'],['#06b6d4','#0891b2'],['#a78bfa','#7c3aed'],
   ['#f472b6','#db2777'],['#4ade80','#16a34a'],['#fbbf24','#f59e0b'],
   ['#38bdf8','#0284c7'],['#c084fc','#9333ea'],['#f9a8d4','#ec4899'],
@@ -156,656 +139,419 @@ const COLORS = [
   ['#e879f9','#a21caf'],['#67e8f9','#0e7490'],['#fda4af','#e11d48'],
   ['#d8b4fe','#7c3aed'],['#6ee7b7','#059669'],
 ];
-
-const ANIMALS = [
+const ANIMALS=[
   '🦊','🐧','🦁','🐬','🦋','🐸','🦄','🐙','🦜','🐺',
   '🐯','🐨','🦝','🦔','🐻','🦩','🦚','🐲','🐼','🐮',
   '🦒','🐘','🦓','🦀','🐠','🦈','🦭','🐳','🦦','🐿️',
   '🦌','🐓','🦃','🦢','🦙','🐪','🦘','🦡','🦫','🐆',
-  '🦏','🦛','🐃','🦬','🐉','🦕','🦖','🐋','🦤','🦩',
+  '🦏','🦛','🐉','🦬','🦕','🦖','🐋','🦤','🦩','🦓',
 ];
 
-// ═══════════════════════════════════════════════════════════
-//  HELPERS
-// ═══════════════════════════════════════════════════════════
-function colorFor(i){ return COLORS[i % COLORS.length]; }
-function emojiFor(s,i){ return s.emoji || ANIMALS[i % ANIMALS.length]; }
-function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
-
-// Simple hash (not cryptographic, but fine for a classroom app)
+function colorFor(i){ return COLORS[i%COLORS.length]; }
+function emojiFor(s,i){ return s.emoji||ANIMALS[i%ANIMALS.length]; }
+function uid(){ return Math.random().toString(36).slice(2,10)+Date.now().toString(36); }
 async function hashStr(str){
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
+function getStudentToken(){ const m=window.location.hash.match(/^#student=(.+)$/); return m?m[1]:null; }
+function getStudentLink(token){ return window.location.href.split('#')[0]+'#student='+token; }
 
-function loadStudents(){
-  try{ return JSON.parse(localStorage.getItem(LS.STUDENTS)||'null'); }catch{ return null; }
-}
-function saveStudents(arr){ localStorage.setItem(LS.STUDENTS, JSON.stringify(arr)); }
-function loadClass(){ return localStorage.getItem(LS.CLASS)||''; }
-function saveClass(v){ localStorage.setItem(LS.CLASS,v); }
-function loadPwHash(){ return localStorage.getItem(LS.PW_HASH)||''; }
-function savePwHash(h){ localStorage.setItem(LS.PW_HASH,h); }
-function loadRecovery(){ return localStorage.getItem(LS.RECOVERY)||''; }
-function saveRecovery(r){ localStorage.setItem(LS.RECOVERY,r); }
-function isAuthed(){ return sessionStorage.getItem(LS.AUTH)==='1'; }
-function setAuthed(){ sessionStorage.setItem(LS.AUTH,'1'); }
-function clearAuth(){ sessionStorage.removeItem(LS.AUTH); }
+let S={
+  students:[],className:'',pwHash:'',recovery:'',
+  authed:sessionStorage.getItem('sb_auth')==='1',
+  modal:null,dashTab:'stars',pendingStudents:[],
+  view:getStudentToken()?'student':'board',
+  studentToken:getStudentToken(),
+  pickedEmoji:'',emojiSaved:false,
+};
+let _toast=null,_toastTimer=null;
 
-function defaultStudents(){
-  return Array.from({length:6},(_,i)=>({
-    id: uid(), name:`Student ${i+1}`, stars:0, emoji:'',
-    token: uid()
-  }));
-}
-
-// Hash-based routing: #student=TOKEN
-function getStudentToken(){
-  const h = window.location.hash;
-  const m = h.match(/^#student=(.+)$/);
-  return m ? m[1] : null;
-}
-
-// ═══════════════════════════════════════════════════════════
-//  MINI VDOM / RENDER ENGINE  (no framework needed)
-// ═══════════════════════════════════════════════════════════
-// We use a simple stateful component pattern with manual re-render.
-
-let _state = {};
-let _toast = null;
-let _toastTimer = null;
-
-function setState(patch){
-  _state = {..._state, ...patch};
-  render();
-}
-
-function showToast(msg){
-  _toast = msg;
-  clearTimeout(_toastTimer);
-  render();
-  _toastTimer = setTimeout(()=>{ _toast=null; render(); }, 2400);
-}
+function set2(patch){ S={...S,...patch}; render(); }
+function toast(msg){ _toast=msg; clearTimeout(_toastTimer); render(); _toastTimer=setTimeout(()=>{_toast=null;render();},2400); }
+window.set2=set2;
 
 function confetti(){
   const cols=['#fbbf24','#f472b6','#a78bfa','#4ade80','#38bdf8','#f97316'];
   for(let i=0;i<34;i++){
     const p=document.createElement('div');
-    const tx=(Math.random()-.5)*380, ty=-(Math.random()*300+80);
+    const tx=(Math.random()-.5)*380,ty=-(Math.random()*300+80);
     p.style.cssText=`position:fixed;width:10px;height:10px;pointer-events:none;z-index:9999;top:45%;left:${38+Math.random()*24}%;background:${cols[i%cols.length]};--tx:${tx}px;--ty:${ty}px;--rot:${Math.random()*720}deg;animation:confettiFly 1.3s ease-out both;animation-delay:${Math.random()*.12}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
     document.body.appendChild(p);
     setTimeout(()=>p.remove(),1600);
   }
 }
 
-// ═══════════════════════════════════════════════════════════
-//  INITIAL STATE
-// ═══════════════════════════════════════════════════════════
 async function boot(){
-  // Ensure default password hash exists
-  let pwHash = loadPwHash();
-  let recovery = loadRecovery();
-  if(!pwHash){
-    pwHash = await hashStr('teacher123');
-    savePwHash(pwHash);
-  }
-  if(!recovery){
-    recovery = 'STAR-' + Math.random().toString(36).slice(2,7).toUpperCase();
-    saveRecovery(recovery);
-  }
+  let [pwHash,recovery,className]=await Promise.all([
+    dbGet('settings/pwHash'),dbGet('settings/recovery'),dbGet('settings/className'),
+  ]);
+  if(!pwHash){ pwHash=await hashStr('teacher123'); await dbSet('settings/pwHash',pwHash); }
+  if(!recovery){ recovery='STAR-'+Math.random().toString(36).slice(2,7).toUpperCase(); await dbSet('settings/recovery',recovery); }
+  S.pwHash=pwHash; S.recovery=recovery; S.className=className||'';
 
-  const students = loadStudents() || defaultStudents();
-  if(!loadStudents()) saveStudents(students);
-
-  _state = {
-    students,
-    className: loadClass(),
-    pwHash,
-    recovery,
-    // UI
-    view: getStudentToken() ? 'student' : 'board',
-    studentToken: getStudentToken(),
-    modal: null,  // 'login' | 'dashboard' | 'changepw' | 'forgotpw'
-    dashTab: 'stars',
-    // edit buffers
-    pendingStudents: [],
-    // auth
-    authed: isAuthed(),
-  };
-  render();
+  dbListen('students',data=>{
+    const arr=data?Object.values(data):[];
+    S.students=arr;
+    if(!arr.length){ initDefaults(); return; }
+    if(S.studentToken){
+      const s=arr.find(x=>x.token===S.studentToken);
+      if(s&&!S.emojiSaved) S.pickedEmoji=s.emoji||'';
+    }
+    render();
+  });
+  dbListen('settings/className',val=>{ S.className=val||''; render(); });
 }
 
-// ═══════════════════════════════════════════════════════════
-//  HTML BUILDER HELPERS
-// ═══════════════════════════════════════════════════════════
-function h(tag, attrs='', ...children){
-  return `<${tag}${attrs?(' '+attrs):''}>` + children.join('') + `</${tag}>`;
-}
-function div(cls,content,extra=''){
-  return `<div class="${cls}" ${extra}>${content}</div>`;
+async function initDefaults(){
+  const arr=Array.from({length:6},(_,i)=>({id:uid(),name:`Student ${i+1}`,stars:0,emoji:'',token:uid()}));
+  const obj={}; arr.forEach(s=>obj[s.id]=s);
+  await dbSet('students',obj);
 }
 
-// ═══════════════════════════════════════════════════════════
-//  VIEWS
-// ═══════════════════════════════════════════════════════════
-
-/* ── STUDENT EMOJI PICKER ── */
-function renderStudentView(){
-  const {students, studentToken} = _state;
-  const idx = students.findIndex(s=>s.token===studentToken);
-  const s = students[idx];
-
-  if(!s) return `
-    <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:14px;padding:24px;text-align:center">
-      <div style="font-size:3.5rem">🔍</div>
-      <h2 style="font-family:'Fredoka One',cursive;font-size:1.7rem;color:#f87171">Link not found</h2>
-      <p style="color:#94a3b8;max-width:320px">This student link doesn't exist or may have been reset. Ask your teacher for an updated link.</p>
-      <a href="${window.location.href.split('#')[0]}" style="color:#22d3ee;font-weight:700;font-size:.9rem;text-decoration:none">← Go to Star Board</a>
-    </div>`;
-
-  const [c1,c2] = colorFor(idx);
-  const cur = s.emoji || '';
-  const pendingKey = `_pending_emoji_${studentToken}`;
-  const pending = _state[pendingKey] !== undefined ? _state[pendingKey] : cur;
-
-  const emojiGrid = ANIMALS.map(em =>
-    `<div class="emoji-opt${pending===em?' picked':''}" onclick="pickEmoji('${pendingKey}','${em}')">${em}</div>`
-  ).join('');
-
-  const saved = _state[`_saved_${studentToken}`];
-
-  return `
-    <div style="max-width:500px;margin:0 auto;padding:36px 20px 60px;animation:fadeUp .4s ease">
-      <div style="text-align:center;margin-bottom:28px">
-        <div style="font-size:3.5rem;margin-bottom:8px;animation:pulse 2s ease infinite">${pending||'⭐'}</div>
-        <h1 class="shimmer" style="font-family:'Fredoka One',cursive;font-size:2.1rem">Pick Your Animal!</h1>
-        <p style="color:#94a3b8;margin-top:8px">Hi <strong style="color:#f1f5f9">${s.name}</strong>! Choose the animal that represents you on the Star Board.</p>
-      </div>
-
-      <div class="card" style="padding:20px;margin-bottom:16px">
-        <div style="display:flex;align-items:center;gap:14px">
-          <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,${c1},${c2});display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0">${pending||'?'}</div>
-          <div>
-            <div style="font-family:'Fredoka One',cursive;font-size:1.25rem">${s.name}</div>
-            <div style="color:#94a3b8;font-size:.85rem">${s.stars} ⭐ star${s.stars!==1?'s':''}</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="padding:22px;margin-bottom:16px">
-        <label style="margin-bottom:10px">Choose your animal</label>
-        <div class="emoji-grid">${emojiGrid}</div>
-      </div>
-
-      ${saved
-        ? `<div style="padding:14px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);border-radius:14px;color:#4ade80;font-weight:800;text-align:center">✅ Saved! Your animal is showing on the board.</div>`
-        : `<button class="btn btn-gold btn-block" onclick="saveStudentEmoji('${pendingKey}','${studentToken}')" ${!pending?'disabled style="opacity:.5;cursor:not-allowed"':''}>
-            ${pending ? `Save ${pending} as my animal!` : 'Pick an animal above'}
-           </button>`
-      }
-      <div style="text-align:center;margin-top:18px">
-        <a href="${window.location.href.split('#')[0]}" style="color:#94a3b8;font-size:.82rem;text-decoration:none">← View the Star Board</a>
-      </div>
-    </div>`;
+async function saveStudents(arr){
+  const obj={}; arr.forEach(s=>obj[s.id]=s);
+  await dbSet('students',obj);
 }
 
-/* ── MAIN BOARD ── */
+// ── RENDER ──────────────────────────────────────────────────
+function render(){
+  let html=S.view==='student'?renderStudent():renderBoard();
+  if(S.modal==='login') html+=renderLogin();
+  if(S.modal==='dashboard') html+=renderDashboard();
+  if(S.modal==='changepw') html+=renderChangePw();
+  if(S.modal==='forgotpw') html+=renderForgotPw();
+  if(_toast) html+=`<div class="toast">${_toast}</div>`;
+  document.getElementById('app').innerHTML=html;
+}
+
+function renderStudent(){
+  const arr=S.students;
+  const idx=arr.findIndex(s=>s.token===S.studentToken);
+  const s=arr[idx];
+  if(!s) return `<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:14px;padding:24px;text-align:center">
+    <div style="font-size:3.5rem">🔍</div>
+    <h2 style="font-family:'Fredoka One',cursive;font-size:1.7rem;color:#f87171">Link not found</h2>
+    <p style="color:#94a3b8;max-width:320px">This student link doesn't exist or may have been reset. Ask your teacher for an updated link.</p>
+    <a href="${window.location.href.split('#')[0]}" style="color:#22d3ee;font-weight:700;font-size:.9rem;text-decoration:none">← Go to Star Board</a>
+  </div>`;
+  const [c1,c2]=colorFor(idx);
+  const picked=S.pickedEmoji||s.emoji||'';
+  const grid=ANIMALS.map(em=>`<div class="emoji-opt${picked===em?' picked':''}" onclick="window._pick('${em}')">${em}</div>`).join('');
+  return `<div style="max-width:500px;margin:0 auto;padding:36px 20px 60px;animation:fadeUp .4s ease">
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:3.5rem;margin-bottom:8px;animation:pulse 2s ease infinite">${picked||'⭐'}</div>
+      <h1 class="shimmer" style="font-family:'Fredoka One',cursive;font-size:2.1rem">Pick Your Animal!</h1>
+      <p style="color:#94a3b8;margin-top:8px">Hi <strong style="color:#f1f5f9">${s.name}</strong>! Choose the animal that represents you on the Star Board.</p>
+    </div>
+    <div class="card" style="padding:20px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,${c1},${c2});display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0">${picked||'?'}</div>
+        <div><div style="font-family:'Fredoka One',cursive;font-size:1.25rem">${s.name}</div><div style="color:#94a3b8;font-size:.85rem">${s.stars} ⭐ star${s.stars!==1?'s':''}</div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:22px;margin-bottom:16px">
+      <label style="margin-bottom:10px">Choose your animal</label>
+      <div class="emoji-grid">${grid}</div>
+    </div>
+    ${S.emojiSaved
+      ?`<div style="padding:14px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);border-radius:14px;color:#4ade80;font-weight:800;text-align:center">✅ Saved! Your animal is showing on the board.</div>`
+      :`<button class="btn btn-gold btn-block" onclick="window._saveEmoji()" ${!picked?'disabled style="opacity:.5;cursor:not-allowed"':''}>${picked?`Save ${picked} as my animal!`:'Pick an animal above'}</button>`
+    }
+    <div style="text-align:center;margin-top:18px"><a href="${window.location.href.split('#')[0]}" style="color:#94a3b8;font-size:.82rem;text-decoration:none">← View the Star Board</a></div>
+  </div>`;
+}
+
 function renderBoard(){
-  const {students, className, authed} = _state;
-  const sorted = [...students].map((s,i)=>({...s,_i:i})).sort((a,b)=>b.stars-a.stars);
-  const max = Math.max(1,...students.map(s=>s.stars));
-
-  const cards = sorted.map((s,rank)=>{
-    const [c1,c2] = colorFor(s._i);
-    const pct = max>0?(s.stars/max)*100:0;
-    const rc = rank===0&&s.stars>0?'rank-1':rank===1&&s.stars>0?'rank-2':rank===2&&s.stars>0?'rank-3':'';
-    const badge = rank===0&&s.stars>0?'🥇':rank===1&&s.stars>0?'🥈':rank===2&&s.stars>0?'🥉':'';
-    const starIcons = s.stars===0
-      ? `<span style="color:rgba(255,255,255,.18);font-size:.85rem">no stars yet</span>`
-      : Array.from({length:Math.min(s.stars,10)},(_,i)=>`<span style="font-size:1rem;animation:popIn .3s ease both;animation-delay:${i*.04}s">⭐</span>`).join('');
-
-    return `
-      <div class="card ${rc}" style="padding:22px 16px 18px;text-align:center;animation:fadeUp .4s ease both;animation-delay:${rank*.05}s">
-        ${badge?`<div style="position:absolute;top:10px;left:12px;font-size:.85rem;opacity:.75">${badge}</div>`:''}
-        <div style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,${c1},${c2});margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.65rem">${emojiFor(s,s._i)}</div>
-        <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.name}</div>
-        <div class="stars-row">${starIcons}</div>
-        <div style="font-family:'Fredoka One',cursive;font-size:2rem;line-height:1;color:${c1}">${s.stars}</div>
-        <div style="font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8;font-weight:700">star${s.stars!==1?'s':''}</div>
-        <div class="prog"><div class="prog-fill" style="width:${pct}%;background:linear-gradient(90deg,${c1},${c2})"></div></div>
-      </div>`;
-  }).join('');
-
-  return `
-    <div style="max-width:1120px;margin:0 auto;padding:28px 20px 64px">
-      <header style="text-align:center;margin-bottom:36px">
-        <h1 class="shimmer" style="font-family:'Fredoka One',cursive;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1">⭐ Star Board ⭐</h1>
-        ${className?`<p style="color:#94a3b8;margin-top:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.95rem">${className}</p>`:''}
-      </header>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px">${cards}</div>
-      <div style="text-align:center;margin-top:48px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <button class="btn btn-ghost btn-sm" onclick="openTeacher()">🔐 Teacher Login</button>
-        ${authed?`<button class="btn btn-gold btn-sm" onclick="setState({modal:'dashboard',dashTab:'stars'})">🎓 Dashboard</button><button class="btn btn-ghost btn-sm" onclick="doLogout()">Sign Out</button>`:''}
-      </div>
+  const sorted=[...S.students].map((s,i)=>({...s,_i:i})).sort((a,b)=>b.stars-a.stars);
+  const max=Math.max(1,...S.students.map(s=>s.stars));
+  const cards=sorted.map((s,rank)=>{
+    const [c1,c2]=colorFor(s._i);
+    const pct=max>0?(s.stars/max)*100:0;
+    const rc=rank===0&&s.stars>0?'rank-1':rank===1&&s.stars>0?'rank-2':rank===2&&s.stars>0?'rank-3':'';
+    const badge=rank===0&&s.stars>0?'🥇':rank===1&&s.stars>0?'🥈':rank===2&&s.stars>0?'🥉':'';
+    const si=s.stars===0?`<span style="color:rgba(255,255,255,.18);font-size:.85rem">no stars yet</span>`:Array.from({length:Math.min(s.stars,10)},(_,i)=>`<span style="font-size:1rem;animation:popIn .3s ease both;animation-delay:${i*.04}s">⭐</span>`).join('');
+    return `<div class="card ${rc}" style="padding:22px 16px 18px;text-align:center;animation:fadeUp .4s ease both;animation-delay:${rank*.05}s">
+      ${badge?`<div style="position:absolute;top:10px;left:12px;font-size:.85rem;opacity:.75">${badge}</div>`:''}
+      <div style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,${c1},${c2});margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.65rem">${emojiFor(s,s._i)}</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.name}</div>
+      <div style="display:flex;justify-content:center;gap:2px;flex-wrap:wrap;min-height:24px;margin-bottom:6px">${si}</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:2rem;line-height:1;color:${c1}">${s.stars}</div>
+      <div style="font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8;font-weight:700">star${s.stars!==1?'s':''}</div>
+      <div class="prog"><div class="prog-fill" style="width:${pct}%;background:linear-gradient(90deg,${c1},${c2})"></div></div>
     </div>`;
+  }).join('');
+  return `<div style="max-width:1120px;margin:0 auto;padding:28px 20px 64px">
+    <header style="text-align:center;margin-bottom:36px">
+      <h1 class="shimmer" style="font-family:'Fredoka One',cursive;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1">⭐ Star Board ⭐</h1>
+      ${S.className?`<p style="color:#94a3b8;margin-top:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.95rem">${S.className}</p>`:''}
+    </header>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px">${cards||'<p style="color:#94a3b8;grid-column:1/-1;text-align:center;padding:40px">Loading…</p>'}</div>
+    <div style="text-align:center;margin-top:48px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      ${S.authed
+        ?`<button class="btn btn-gold btn-sm" onclick="set2({modal:'dashboard',dashTab:'stars'})">🎓 Dashboard</button><button class="btn btn-ghost btn-sm" onclick="window._logout()">Sign Out</button>`
+        :`<button class="btn btn-ghost btn-sm" onclick="set2({modal:'login'})">🔐 Teacher Login</button>`}
+    </div>
+  </div>`;
 }
 
-/* ── MODALS ── */
-function renderLoginModal(){
-  return `
-    <div class="overlay" onclick="overlayClose(event,'login')">
-      <div class="modal pop-in" style="width:min(380px,95vw);text-align:center">
-        <div style="font-size:2.8rem;margin-bottom:10px">🔐</div>
-        <h2>Teacher Login</h2>
-        <p class="modal-sub">Enter your password to manage the Star Board.</p>
-        <input type="password" id="pw-input" placeholder="Password" style="text-align:center;letter-spacing:.15em;font-size:1.05rem;margin-bottom:12px"
-          onkeydown="if(event.key==='Enter')doLogin()">
-        <div id="pw-err" style="color:#f87171;font-size:.82rem;min-height:18px;margin-bottom:8px"></div>
-        <button class="btn btn-gold btn-block" onclick="doLogin()">Enter ✨</button>
-        <hr class="divider" style="margin:18px 0">
-        <button class="btn btn-ghost btn-sm" onclick="setState({modal:'forgotpw'})">🔑 Forgot password?</button>
-        <p style="color:rgba(255,255,255,.18);font-size:.7rem;margin-top:14px">Default password: teacher123</p>
-      </div>
-    </div>`;
+function renderLogin(){
+  return `<div class="overlay" onclick="if(event.target===this)set2({modal:null})">
+    <div class="modal" style="width:min(380px,95vw);text-align:center">
+      <div style="font-size:2.8rem;margin-bottom:10px">🔐</div>
+      <h2>Teacher Login</h2>
+      <p class="modal-sub">Enter your password to manage the Star Board.</p>
+      <input type="password" id="pw-in" placeholder="Password" style="text-align:center;letter-spacing:.15em;font-size:1.05rem;margin-bottom:10px" onkeydown="if(event.key==='Enter')window._login()">
+      <div id="pw-err" style="color:#f87171;font-size:.82rem;min-height:18px;margin-bottom:8px"></div>
+      <button class="btn btn-gold btn-block" onclick="window._login()">Enter ✨</button>
+      <hr class="divider">
+      <button class="btn btn-ghost btn-sm" onclick="set2({modal:'forgotpw'})">🔑 Forgot password?</button>
+      <p style="color:rgba(255,255,255,.18);font-size:.7rem;margin-top:14px">Default password: teacher123</p>
+    </div>
+  </div>`;
 }
 
 function renderDashboard(){
-  const {students, className, dashTab, pendingStudents} = _state;
-  const tabs = [
-    {id:'stars',label:'⭐ Stars'},
-    {id:'manage',label:'👥 Students'},
-    {id:'links',label:'🔗 Links'},
-    {id:'settings',label:'⚙️ Settings'},
-  ];
+  const {students,className,dashTab,pendingStudents}=S;
+  const tabs=[{id:'stars',label:'⭐ Stars'},{id:'manage',label:'👥 Students'},{id:'links',label:'🔗 Links'},{id:'settings',label:'⚙️ Settings'}];
+  let body='';
 
-  let tabContent = '';
-
-  /* Stars tab */
   if(dashTab==='stars'){
-    const rows = students.map((s,i)=>{
-      const [c1]=colorFor(i);
-      return `
-        <div class="srow">
-          <span style="font-size:1.2rem;flex-shrink:0">${emojiFor(s,i)}</span>
-          <span style="flex:1;font-weight:700;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.name}</span>
-          <div class="stepper">
-            <button class="step-btn step-minus" onclick="changeStars('${s.id}',-1)">−</button>
-            <span class="step-val" style="color:${c1}">${s.stars}</span>
-            <button class="step-btn step-plus" onclick="changeStars('${s.id}',1)">+</button>
-          </div>
-        </div>`;
-    }).join('');
-    tabContent = `
-      ${rows}
-      <div style="display:flex;justify-content:flex-end;margin-top:14px">
-        <button class="btn btn-danger btn-sm" onclick="resetAllStars()">🔄 Reset All Stars</button>
-      </div>`;
+    body=students.map((s,i)=>{const [c1]=colorFor(i);return `<div class="srow">
+      <span style="font-size:1.2rem;flex-shrink:0">${emojiFor(s,i)}</span>
+      <span style="flex:1;font-weight:700;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.name}</span>
+      <div class="stepper">
+        <button class="step-btn step-minus" onclick="window._stars('${s.id}',-1)">−</button>
+        <span class="step-val" style="color:${c1}">${s.stars}</span>
+        <button class="step-btn step-plus" onclick="window._stars('${s.id}',1)">+</button>
+      </div>
+    </div>`;}).join('')+`<div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn btn-danger btn-sm" onclick="window._resetAll()">🔄 Reset All Stars</button></div>`;
   }
 
-  /* Manage tab */
   if(dashTab==='manage'){
-    const ps = pendingStudents.length ? pendingStudents : students;
-    const rows = ps.map((s,i)=>`
-      <div class="srow" id="srow-${i}">
-        <span style="font-size:1.2rem;flex-shrink:0">${emojiFor(s,i)}</span>
-        <input type="text" id="pnm-${i}" value="${s.name}" placeholder="Student name" style="flex:1;width:auto">
-        <button onclick="removeStudentRow(${i})" style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(248,113,113,.13);color:#f87171;cursor:pointer;font-size:.9rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s" onmouseover="this.style.background='rgba(248,113,113,.28)'" onmouseout="this.style.background='rgba(248,113,113,.13)'">✕</button>
-      </div>`).join('');
-    tabContent = `
-      <div id="manage-rows">${rows}</div>
-      <button onclick="addStudentRow()" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1px dashed rgba(34,211,238,.35);background:rgba(34,211,238,.07);color:#22d3ee;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:.87rem;transition:all .18s" onmouseover="this.style.background='rgba(34,211,238,.16)'" onmouseout="this.style.background='rgba(34,211,238,.07)'">+ Add Student</button>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
-        <button class="btn btn-ghost btn-sm" onclick="cancelManage()">Cancel</button>
-        <button class="btn btn-gold btn-sm" onclick="saveManage()">Save Students</button>
-      </div>`;
+    const ps=pendingStudents.length?pendingStudents:students;
+    body=`<div id="mr">${ps.map((s,i)=>`<div class="srow">
+      <span style="font-size:1.2rem;flex-shrink:0">${emojiFor(s,i)}</span>
+      <input type="text" id="pnm-${i}" value="${s.name}" placeholder="Student name" style="flex:1;width:auto">
+      <button onclick="window._removeRow(${i})" style="width:28px;height:28px;border-radius:50%;border:none;background:rgba(248,113,113,.13);color:#f87171;cursor:pointer;font-size:.9rem;flex-shrink:0;display:flex;align-items:center;justify-content:center" onmouseover="this.style.background='rgba(248,113,113,.28)'" onmouseout="this.style.background='rgba(248,113,113,.13)'">✕</button>
+    </div>`).join('')}</div>
+    <button onclick="window._addRow()" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;border:1px dashed rgba(34,211,238,.35);background:rgba(34,211,238,.07);color:#22d3ee;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:.87rem;transition:background .18s" onmouseover="this.style.background='rgba(34,211,238,.16)'" onmouseout="this.style.background='rgba(34,211,238,.07)'">+ Add Student</button>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button class="btn btn-ghost btn-sm" onclick="set2({dashTab:'stars',pendingStudents:[]})">Cancel</button>
+      <button class="btn btn-gold btn-sm" onclick="window._saveManage()">Save Students</button>
+    </div>`;
   }
 
-  /* Links tab */
   if(dashTab==='links'){
-    const rows = students.map((s,i)=>`
-      <div style="margin-bottom:16px">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-          <span style="font-size:1.1rem">${emojiFor(s,i)}</span>
-          <span style="font-weight:700;font-size:.9rem">${s.name}</span>
-          <button class="btn btn-teal btn-xs" style="margin-left:auto" onclick="copyLink('${s.token}','copy-${s.id}')">
-            <span id="copy-${s.id}">📋 Copy</span>
-          </button>
-          <button class="btn btn-danger btn-xs" onclick="resetStudentLink('${s.id}')">🔄 New Link</button>
-        </div>
-        <div class="link-box" id="link-${s.id}">${getStudentLink(s.token)}</div>
-      </div>`).join('');
-    tabContent = `
-      <p style="color:#94a3b8;font-size:.84rem;margin-bottom:16px">Each student gets their own private link to pick their animal emoji. <strong style="color:#f1f5f9">Only their name and emoji appear on the board</strong> — no private info is ever shown.</p>
-      ${rows}`;
+    body=`<p style="color:#94a3b8;font-size:.84rem;margin-bottom:16px">Share each student's private link so they can pick their animal. Students can <strong style="color:#f1f5f9">only</strong> choose their emoji — they cannot see stars or other links.</p>`
+    +students.map((s,i)=>`<div style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+        <span style="font-size:1.1rem">${emojiFor(s,i)}</span>
+        <span style="font-weight:700;font-size:.9rem">${s.name}</span>
+        <button class="btn btn-teal btn-xs" style="margin-left:auto" onclick="window._copyLink('${s.token}','cp-${s.id}')"><span id="cp-${s.id}">📋 Copy</span></button>
+        <button class="btn btn-danger btn-xs" onclick="window._newLink('${s.id}')">🔄 New Link</button>
+      </div>
+      <div class="link-box">${getStudentLink(s.token)}</div>
+    </div>`).join('');
   }
 
-  /* Settings tab */
   if(dashTab==='settings'){
-    const cls = className || '';
-    tabContent = `
-      <div style="margin-bottom:22px">
-        <label>Class Name</label>
-        <div style="display:flex;gap:8px;margin-top:4px">
-          <input type="text" id="class-input" value="${cls}" placeholder="e.g. Ms. Smith's 3rd Grade">
-          <button class="btn btn-teal btn-sm" style="flex-shrink:0" onclick="saveClassNameFromInput()">Save</button>
-        </div>
+    body=`<div style="margin-bottom:20px">
+      <label>Class Name</label>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <input type="text" id="cn-in" value="${className}" placeholder="e.g. Ms. Rivera's Class">
+        <button class="btn btn-teal btn-sm" style="flex-shrink:0" onclick="window._saveClass()">Save</button>
       </div>
-      <hr class="divider">
-      <div style="margin-bottom:22px">
-        <div style="font-weight:800;font-size:.95rem;margin-bottom:4px">🔐 Change Password</div>
-        <p style="color:#94a3b8;font-size:.83rem;margin-bottom:12px">Update your teacher login password.</p>
-        <button class="btn btn-ghost btn-sm" onclick="setState({modal:'changepw'})">Change Password →</button>
-      </div>
-      <hr class="divider">
-      <div>
-        <div style="font-weight:800;font-size:.95rem;margin-bottom:4px">🔑 Recovery Code</div>
-        <p style="color:#94a3b8;font-size:.83rem;margin-bottom:10px">Save this code somewhere safe. Use it if you forget your password.</p>
-        <div class="recovery-box">
-          <p style="color:#94a3b8;font-size:.78rem">Your recovery code</p>
-          <div class="recovery-code">${_state.recovery}</div>
-          <button class="btn btn-ghost btn-xs" onclick="copyRecovery()">📋 Copy Code</button>
-        </div>
-      </div>`;
-  }
-
-  return `
-    <div class="overlay" onclick="overlayClose(event,'dashboard')">
-      <div class="modal">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
-          <div>
-            <h2>🎓 Teacher Dashboard</h2>
-            <p class="modal-sub" style="margin:0">Manage your Star Board privately.</p>
-          </div>
-          <button class="btn btn-icon" onclick="setState({modal:null})">✕</button>
-        </div>
-        <div class="tabs">
-          ${tabs.map(t=>`<button class="tab${dashTab===t.id?' active':''}" onclick="switchDashTab('${t.id}')">${t.label}</button>`).join('')}
-        </div>
-        ${tabContent}
+    </div>
+    <hr class="divider">
+    <div style="margin-bottom:20px">
+      <div style="font-weight:800;font-size:.95rem;margin-bottom:4px">🔐 Change Password</div>
+      <p style="color:#94a3b8;font-size:.83rem;margin-bottom:12px">Update your teacher login password.</p>
+      <button class="btn btn-ghost btn-sm" onclick="set2({modal:'changepw'})">Change Password →</button>
+    </div>
+    <hr class="divider">
+    <div>
+      <div style="font-weight:800;font-size:.95rem;margin-bottom:4px">🔑 Recovery Code</div>
+      <p style="color:#94a3b8;font-size:.83rem;margin-bottom:10px">Save this somewhere safe — use it if you forget your password.</p>
+      <div class="recovery-box">
+        <p style="color:#94a3b8;font-size:.78rem">Your recovery code</p>
+        <div class="recovery-code">${S.recovery}</div>
+        <button class="btn btn-ghost btn-xs" onclick="window._copyRecovery()">📋 Copy Code</button>
       </div>
     </div>`;
+  }
+
+  return `<div class="overlay" onclick="if(event.target===this)set2({modal:null})">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+        <div><h2>🎓 Teacher Dashboard</h2><p class="modal-sub" style="margin:0">Manage your Star Board privately.</p></div>
+        <button class="btn btn-icon" onclick="set2({modal:null})">✕</button>
+      </div>
+      <div class="tabs">${tabs.map(t=>`<button class="tab${dashTab===t.id?' active':''}" onclick="window._tab('${t.id}')">${t.label}</button>`).join('')}</div>
+      ${body}
+    </div>
+  </div>`;
 }
 
 function renderChangePw(){
-  return `
-    <div class="overlay" onclick="overlayClose(event,'changepw')">
-      <div class="modal pop-in" style="width:min(420px,95vw)">
-        <h2>🔐 Change Password</h2>
-        <p class="modal-sub">Choose a new teacher password. Make it something memorable!</p>
-        <div style="margin-bottom:12px">
-          <label>Current Password</label>
-          <input type="password" id="cpw-current" placeholder="Current password" style="margin-top:4px">
-        </div>
-        <div style="margin-bottom:12px">
-          <label>New Password</label>
-          <input type="password" id="cpw-new" placeholder="New password (min 6 chars)" style="margin-top:4px">
-        </div>
-        <div style="margin-bottom:16px">
-          <label>Confirm New Password</label>
-          <input type="password" id="cpw-confirm" placeholder="Repeat new password" style="margin-top:4px">
-        </div>
-        <div id="cpw-err" style="color:#f87171;font-size:.82rem;min-height:18px;margin-bottom:10px"></div>
-        <div style="display:flex;gap:8px;justify-content:flex-end">
-          <button class="btn btn-ghost btn-sm" onclick="setState({modal:'dashboard',dashTab:'settings'})">Cancel</button>
-          <button class="btn btn-gold btn-sm" onclick="doChangePw()">Update Password</button>
-        </div>
+  return `<div class="overlay" onclick="if(event.target===this)set2({modal:'dashboard',dashTab:'settings'})">
+    <div class="modal" style="width:min(420px,95vw)">
+      <h2>🔐 Change Password</h2>
+      <p class="modal-sub">Choose a new teacher password.</p>
+      <div style="margin-bottom:12px"><label>Current Password</label><input type="password" id="cp-cur" placeholder="Current password" style="margin-top:4px"></div>
+      <div style="margin-bottom:12px"><label>New Password</label><input type="password" id="cp-new" placeholder="Min 6 characters" style="margin-top:4px"></div>
+      <div style="margin-bottom:16px"><label>Confirm New Password</label><input type="password" id="cp-con" placeholder="Repeat new password" style="margin-top:4px"></div>
+      <div id="cp-err" style="color:#f87171;font-size:.82rem;min-height:18px;margin-bottom:10px"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost btn-sm" onclick="set2({modal:'dashboard',dashTab:'settings'})">Cancel</button>
+        <button class="btn btn-gold btn-sm" onclick="window._changePw()">Update Password</button>
       </div>
-    </div>`;
+    </div>
+  </div>`;
 }
 
 function renderForgotPw(){
-  return `
-    <div class="overlay" onclick="overlayClose(event,'forgotpw')">
-      <div class="modal pop-in" style="width:min(440px,95vw)">
-        <h2>🔑 Forgot Password?</h2>
-        <p class="modal-sub">Enter your recovery code to reset your password. You can find this in the Settings tab of your Dashboard.</p>
-        <div style="margin-bottom:12px">
-          <label>Recovery Code</label>
-          <input type="text" id="rc-input" placeholder="e.g. STAR-AB123" style="margin-top:4px;text-transform:uppercase;letter-spacing:.1em" oninput="this.value=this.value.toUpperCase()">
-        </div>
-        <div style="margin-bottom:12px">
-          <label>New Password</label>
-          <input type="password" id="rc-new" placeholder="New password (min 6 chars)" style="margin-top:4px">
-        </div>
-        <div style="margin-bottom:16px">
-          <label>Confirm New Password</label>
-          <input type="password" id="rc-confirm" placeholder="Repeat new password" style="margin-top:4px">
-        </div>
-        <div id="rc-err" style="color:#f87171;font-size:.82rem;min-height:18px;margin-bottom:10px"></div>
-        <div style="display:flex;gap:8px;justify-content:flex-end">
-          <button class="btn btn-ghost btn-sm" onclick="setState({modal:'login'})">← Back</button>
-          <button class="btn btn-gold btn-sm" onclick="doResetPw()">Reset Password</button>
-        </div>
+  return `<div class="overlay" onclick="if(event.target===this)set2({modal:null})">
+    <div class="modal" style="width:min(440px,95vw)">
+      <h2>🔑 Forgot Password?</h2>
+      <p class="modal-sub">Enter your recovery code to set a new password. Find it in Dashboard → Settings.</p>
+      <div style="margin-bottom:12px"><label>Recovery Code</label><input type="text" id="rc-in" placeholder="e.g. STAR-AB123" style="margin-top:4px;text-transform:uppercase;letter-spacing:.1em" oninput="this.value=this.value.toUpperCase()"></div>
+      <div style="margin-bottom:12px"><label>New Password</label><input type="password" id="rc-new" placeholder="Min 6 characters" style="margin-top:4px"></div>
+      <div style="margin-bottom:16px"><label>Confirm New Password</label><input type="password" id="rc-con" placeholder="Repeat new password" style="margin-top:4px"></div>
+      <div id="rc-err" style="color:#f87171;font-size:.82rem;min-height:18px;margin-bottom:10px"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn btn-ghost btn-sm" onclick="set2({modal:'login'})">← Back</button>
+        <button class="btn btn-gold btn-sm" onclick="window._resetPw()">Reset Password</button>
       </div>
-    </div>`;
+    </div>
+  </div>`;
 }
 
-// ═══════════════════════════════════════════════════════════
-//  MAIN RENDER
-// ═══════════════════════════════════════════════════════════
-function render(){
-  const {view, modal} = _state;
-  let html = '';
+// ── Actions ──────────────────────────────────────────────────
+window._logout=()=>{ sessionStorage.removeItem('sb_auth'); set2({authed:false,modal:null}); toast('Signed out 👋'); };
 
-  if(view==='student'){
-    html = renderStudentView();
-  } else {
-    html = renderBoard();
+window._login=async()=>{
+  const v=document.getElementById('pw-in')?.value||'';
+  const h=await hashStr(v);
+  if(h===S.pwHash){ sessionStorage.setItem('sb_auth','1'); set2({authed:true,modal:'dashboard',dashTab:'stars'}); }
+  else {
+    const el=document.getElementById('pw-in'),err=document.getElementById('pw-err');
+    if(el){el.classList.add('err');setTimeout(()=>el.classList.remove('err'),500);}
+    if(err) err.textContent='Incorrect password. Try again.';
   }
+};
 
-  // Modals
-  if(modal==='login')     html += renderLoginModal();
-  if(modal==='dashboard') html += renderDashboard();
-  if(modal==='changepw')  html += renderChangePw();
-  if(modal==='forgotpw')  html += renderForgotPw();
+window._stars=async(id,delta)=>{
+  const students=S.students.map(s=>s.id===id?{...s,stars:Math.max(0,s.stars+delta)}:s);
+  await saveStudents(students);
+  const s=students.find(x=>x.id===id);
+  if(delta>0&&s&&s.stars>0&&s.stars%10===0) confetti();
+};
 
-  // Toast
-  if(_toast) html += `<div class="toast">${_toast}</div>`;
-
-  document.getElementById('app').innerHTML = html;
-}
-
-// ═══════════════════════════════════════════════════════════
-//  ACTIONS
-// ═══════════════════════════════════════════════════════════
-
-function overlayClose(e, modal){
-  if(e.target===e.currentTarget){
-    if(modal==='dashboard') setState({modal:null});
-    else if(modal==='login') setState({modal:null});
-    else if(modal==='changepw') setState({modal:'dashboard',dashTab:'settings'});
-    else if(modal==='forgotpw') setState({modal:null});
-  }
-}
-
-function openTeacher(){
-  if(_state.authed){ setState({modal:'dashboard',dashTab:'stars'}); }
-  else { setState({modal:'login'}); }
-}
-
-async function doLogin(){
-  const val = document.getElementById('pw-input')?.value || '';
-  const h = await hashStr(val);
-  if(h === _state.pwHash){
-    setAuthed();
-    setState({authed:true, modal:'dashboard', dashTab:'stars'});
-  } else {
-    const el = document.getElementById('pw-input');
-    const err = document.getElementById('pw-err');
-    if(el){ el.classList.add('err'); setTimeout(()=>el.classList.remove('err'),500); }
-    if(err) err.textContent = 'Incorrect password. Try again.';
-  }
-}
-
-function doLogout(){
-  clearAuth();
-  setState({authed:false, modal:null});
-  showToast('Signed out 👋');
-}
-
-function changeStars(id, delta){
-  const students = _state.students.map(s=>{
-    if(s.id!==id) return s;
-    const stars = Math.max(0, s.stars+delta);
-    return {...s, stars};
-  });
-  saveStudents(students);
-  const s = students.find(x=>x.id===id);
-  if(delta>0 && s && s.stars>0 && s.stars%10===0) confetti();
-  setState({students});
-}
-
-function resetAllStars(){
+window._resetAll=async()=>{
   if(!confirm('Reset ALL stars to zero?')) return;
-  const students = _state.students.map(s=>({...s,stars:0}));
-  saveStudents(students);
-  setState({students});
-  showToast('All stars reset 🔄');
-}
+  await saveStudents(S.students.map(s=>({...s,stars:0})));
+  toast('All stars reset 🔄');
+};
 
-/* Manage students */
-function switchDashTab(tab){
-  if(tab==='manage'){
-    setState({dashTab:tab, pendingStudents:_state.students.map(s=>({...s}))});
-  } else {
-    setState({dashTab:tab});
-  }
-}
+window._tab=(t)=>{ if(t==='manage') set2({dashTab:t,pendingStudents:S.students.map(s=>({...s}))}); else set2({dashTab:t}); };
 
 function snapshotPending(){
-  const ps = _state.pendingStudents.length ? _state.pendingStudents : _state.students.map(s=>({...s}));
-  return ps.map((s,i)=>({...s, name: document.getElementById(`pnm-${i}`)?.value.trim() || s.name}));
+  const ps=S.pendingStudents.length?S.pendingStudents:S.students.map(s=>({...s}));
+  return ps.map((s,i)=>({...s,name:document.getElementById(`pnm-${i}`)?.value.trim()||s.name}));
 }
 
-function addStudentRow(){
-  const cur = snapshotPending();
-  const newS = {id:uid(), name:`Student ${cur.length+1}`, stars:0, emoji:'', token:uid()};
-  setState({pendingStudents:[...cur, newS]});
-  setTimeout(()=>{
-    const el = document.getElementById(`pnm-${cur.length}`);
-    if(el){el.focus();el.select();}
-  },40);
-}
+window._addRow=()=>{
+  const cur=snapshotPending();
+  cur.push({id:uid(),name:`Student ${cur.length+1}`,stars:0,emoji:'',token:uid()});
+  set2({pendingStudents:cur});
+  setTimeout(()=>{const el=document.getElementById(`pnm-${cur.length-1}`);if(el){el.focus();el.select();}},40);
+};
 
-function removeStudentRow(i){
-  const cur = snapshotPending();
-  if(cur.length<=1){alert('You need at least one student!');return;}
-  cur.splice(i,1);
-  setState({pendingStudents:cur});
-}
+window._removeRow=(i)=>{
+  const cur=snapshotPending();
+  if(cur.length<=1){alert('Need at least one student!');return;}
+  cur.splice(i,1); set2({pendingStudents:cur});
+};
 
-function cancelManage(){
-  setState({dashTab:'stars', pendingStudents:[]});
-}
+window._saveManage=async()=>{
+  const updated=snapshotPending();
+  await saveStudents(updated);
+  set2({pendingStudents:[],dashTab:'stars'});
+  toast('Students saved ✅');
+};
 
-function saveManage(){
-  const updated = snapshotPending();
-  saveStudents(updated);
-  setState({students:updated, pendingStudents:[], dashTab:'stars'});
-  showToast('Students saved ✅');
-}
-
-/* Links */
-function getStudentLink(token){
-  const base = window.location.href.split('#')[0];
-  return `${base}#student=${token}`;
-}
-
-async function copyLink(token, spanId){
-  const link = getStudentLink(token);
-  try {
-    await navigator.clipboard.writeText(link);
-    const el = document.getElementById(spanId);
-    if(el){ el.textContent='✅ Copied!'; setTimeout(()=>{ if(el) el.textContent='📋 Copy'; },2000); }
-  } catch {
-    showToast('Select the link box and copy manually');
-  }
-}
-
-function resetStudentLink(id){
-  if(!confirm('Generate a new link for this student? Their old link will stop working.')) return;
-  const students = _state.students.map(s=>s.id===id?{...s,token:uid()}:s);
-  saveStudents(students);
-  setState({students});
-  showToast('New link generated 🔗');
-}
-
-/* Settings */
-function saveClassNameFromInput(){
-  const v = document.getElementById('class-input')?.value.trim()||'';
-  saveClass(v);
-  setState({className:v});
-  showToast('Class name saved!');
-}
-
-async function doChangePw(){
-  const cur = document.getElementById('cpw-current')?.value||'';
-  const nw  = document.getElementById('cpw-new')?.value||'';
-  const cnf = document.getElementById('cpw-confirm')?.value||'';
-  const err = document.getElementById('cpw-err');
-
-  const curHash = await hashStr(cur);
-  if(curHash !== _state.pwHash){ if(err) err.textContent='Current password is incorrect.'; return; }
-  if(nw.length<6){ if(err) err.textContent='New password must be at least 6 characters.'; return; }
-  if(nw!==cnf){ if(err) err.textContent='Passwords do not match.'; return; }
-
-  const newHash = await hashStr(nw);
-  savePwHash(newHash);
-  setState({pwHash:newHash, modal:'dashboard', dashTab:'settings'});
-  showToast('Password updated! 🔐');
-}
-
-async function doResetPw(){
-  const rc  = document.getElementById('rc-input')?.value.trim()||'';
-  const nw  = document.getElementById('rc-new')?.value||'';
-  const cnf = document.getElementById('rc-confirm')?.value||'';
-  const err = document.getElementById('rc-err');
-
-  if(rc !== _state.recovery){ if(err) err.textContent='Recovery code is incorrect.'; return; }
-  if(nw.length<6){ if(err) err.textContent='New password must be at least 6 characters.'; return; }
-  if(nw!==cnf){ if(err) err.textContent='Passwords do not match.'; return; }
-
-  const newHash = await hashStr(nw);
-  savePwHash(newHash);
-  setAuthed();
-  setState({pwHash:newHash, authed:true, modal:'dashboard', dashTab:'settings'});
-  showToast('Password reset! Welcome back 🎉');
-  confetti();
-}
-
-async function copyRecovery(){
+window._copyLink=async(token,spanId)=>{
   try{
-    await navigator.clipboard.writeText(_state.recovery);
-    showToast('Recovery code copied! 🔑');
-  }catch{ showToast('Copy failed — write it down manually'); }
-}
+    await navigator.clipboard.writeText(getStudentLink(token));
+    const el=document.getElementById(spanId);
+    if(el){el.textContent='✅ Copied!';setTimeout(()=>{if(el)el.textContent='📋 Copy';},2000);}
+  }catch{ toast('Select the link box and copy manually'); }
+};
 
-/* Student emoji picker actions */
-function pickEmoji(key, emoji){
-  setState({[key]: emoji, [`_saved_${_state.studentToken}`]: false});
-}
+window._newLink=async(id)=>{
+  if(!confirm('Generate a new link? The old one will stop working.')) return;
+  await saveStudents(S.students.map(s=>s.id===id?{...s,token:uid()}:s));
+  toast('New link generated 🔗');
+};
 
-async function saveStudentEmoji(pendingKey, token){
-  const emoji = _state[pendingKey];
-  if(!emoji) return;
-  const students = _state.students.map(s=>s.token===token?{...s,emoji}:s);
-  saveStudents(students);
-  setState({students, [`_saved_${token}`]: true});
+window._saveClass=async()=>{
+  const v=document.getElementById('cn-in')?.value.trim()||'';
+  await dbSet('settings/className',v);
+  toast('Class name saved!');
+};
+
+window._changePw=async()=>{
+  const cur=document.getElementById('cp-cur')?.value||'';
+  const nw=document.getElementById('cp-new')?.value||'';
+  const cn=document.getElementById('cp-con')?.value||'';
+  const err=document.getElementById('cp-err');
+  if(await hashStr(cur)!==S.pwHash){if(err)err.textContent='Current password is incorrect.';return;}
+  if(nw.length<6){if(err)err.textContent='New password must be at least 6 characters.';return;}
+  if(nw!==cn){if(err)err.textContent='Passwords do not match.';return;}
+  const h=await hashStr(nw);
+  await dbSet('settings/pwHash',h);
+  S.pwHash=h;
+  set2({modal:'dashboard',dashTab:'settings'});
+  toast('Password updated! 🔐');
+};
+
+window._resetPw=async()=>{
+  const rc=document.getElementById('rc-in')?.value.trim()||'';
+  const nw=document.getElementById('rc-new')?.value||'';
+  const cn=document.getElementById('rc-con')?.value||'';
+  const err=document.getElementById('rc-err');
+  if(rc!==S.recovery){if(err)err.textContent='Recovery code is incorrect.';return;}
+  if(nw.length<6){if(err)err.textContent='New password must be at least 6 characters.';return;}
+  if(nw!==cn){if(err)err.textContent='Passwords do not match.';return;}
+  const h=await hashStr(nw);
+  await dbSet('settings/pwHash',h);
+  sessionStorage.setItem('sb_auth','1');
+  S.pwHash=h;
+  set2({authed:true,modal:'dashboard',dashTab:'settings'});
+  toast('Password reset! Welcome back 🎉');
   confetti();
-  showToast('Emoji saved! 🎉');
-}
+};
 
-// ═══════════════════════════════════════════════════════════
-//  HASH ROUTING
-// ═══════════════════════════════════════════════════════════
-window.addEventListener('hashchange', ()=>{
-  const token = getStudentToken();
-  setState({view: token?'student':'board', studentToken: token||null, modal:null});
+window._copyRecovery=async()=>{
+  try{ await navigator.clipboard.writeText(S.recovery); toast('Recovery code copied! 🔑'); }
+  catch{ toast('Write it down manually'); }
+};
+
+window._pick=(em)=>set2({pickedEmoji:em,emojiSaved:false});
+
+window._saveEmoji=async()=>{
+  const em=S.pickedEmoji; if(!em) return;
+  await saveStudents(S.students.map(s=>s.token===S.studentToken?{...s,emoji:em}:s));
+  set2({emojiSaved:true});
+  confetti(); toast('Emoji saved! 🎉');
+};
+
+window.addEventListener('hashchange',()=>{
+  const token=getStudentToken();
+  set2({view:token?'student':'board',studentToken:token||null,modal:null,pickedEmoji:'',emojiSaved:false});
 });
 
-// ═══════════════════════════════════════════════════════════
-//  BOOT
-// ═══════════════════════════════════════════════════════════
 boot();
 </script>
 </body>
